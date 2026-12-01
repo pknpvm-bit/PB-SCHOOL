@@ -40,8 +40,15 @@ jobs:
       - name: Install and initialize Capacitor if missing
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
-            npx cap init "PB School Routine" "com.pbschool.routine" --web-dir=dist
+          rm -f capacitor.config.ts
+          if [ ! -f "capacitor.config.json" ]; then
+            cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.pbschool.routine",
+            "appName": "PB School Routine",
+            "webDir": "dist"
+          }
+          EOF
           fi
 
       - name: Add Android platform if missing
