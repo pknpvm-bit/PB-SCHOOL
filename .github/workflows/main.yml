@@ -56,13 +56,16 @@ jobs:
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+          ls -la android
 
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
       - name: Build debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
