@@ -37,6 +37,13 @@ jobs:
       - name: Build web/mobile bundle
         run: npm run build
 
+      - name: Install and initialize Capacitor if missing
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
+            npx cap init "PB School Routine" "com.pbschool.routine" --web-dir=dist
+          fi
+
       - name: Add Android platform if missing
         run: |
           if [ ! -d "android" ]; then
